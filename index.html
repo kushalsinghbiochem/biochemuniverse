@@ -199,8 +199,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 const CONFIG = {
   premiumOn: false,           // false = sab kuch FREE. Jab paid karna ho tab true kar dena
   price: 1,
-  upiId: "yourupi@bank",      // apna UPI ID
-  whatsapp: "919999999999",   // country code ke saath, bina + ke
+  upiId: "9251094145@axl",    // apna UPI ID
+  whatsapp: "919251094145",   // country code ke saath, bina + ke
   accessCodes: ["BIOCHEM1"]   // valid codes. Naye student ko code do, ya sabke liye ek hi rakho
 };
 
@@ -213,13 +213,11 @@ const CONFIG = {
    - year: sirf PYQ ke liye (notes mein "" chhod do)
    ===================================================================== */
 const ITEMS = [
-  {title:"Enzymes: Complete Notes", type:"Notes", level:"BSc", topic:"Enzymes", year:"", file:"pdfs/enzymes-notes.pdf", free:true,  desc:"Classification, kinetics, inhibition, regulation."},
-  {title:"Carbohydrate Metabolism", type:"Notes", level:"MSc", topic:"Metabolism", year:"", file:"pdfs/carb-metabolism.pdf", free:true, desc:"Glycolysis, TCA cycle, gluconeogenesis, pathways."},
-  {title:"Protein Structure & Function", type:"Notes", level:"BSc", topic:"Proteins", year:"", file:"pdfs/protein-structure.pdf", free:false, desc:"Primary to quaternary structure, folding."},
-  {title:"Lipid Metabolism", type:"Notes", level:"MSc", topic:"Metabolism", year:"", file:"pdfs/lipid-metabolism.pdf", free:false, desc:"Beta oxidation, fatty acid synthesis, cholesterol."},
-  {title:"CUET PG Biochemistry PYQ 2024", type:"PYQ", level:"CUET PG", topic:"Mixed", year:"2024", file:"pdfs/cuetpg-2024.pdf", free:true, desc:"Previous year paper with answers."},
-  {title:"CUET PG Biochemistry PYQ 2023", type:"PYQ", level:"CUET PG", topic:"Mixed", year:"2023", file:"pdfs/cuetpg-2023.pdf", free:false, desc:"Previous year paper with answers."},
-  {title:"Nucleic Acids & Molecular Biology", type:"Notes", level:"MSc", topic:"Molecular Biology", year:"", file:"pdfs/nucleic-acids.pdf", free:false, desc:"DNA, RNA, replication, transcription, translation."}
+  /* Asli PDFs yahan add hongi. Format (copy-paste karke badlo):
+  {title:"Enzymes: Complete Notes", type:"Notes", level:"BSc", topic:"Enzymes", year:"", file:"pdfs/enzymes-notes.pdf", free:true, desc:"Classification, kinetics, inhibition."},
+  */
+  {title:"Membrane Biology: Unit-Wise PYQs with Repeat Analysis", type:"PYQ", level:"BSc", topic:"Membrane Biology", year:"2021-2026", file:"membrane-biology-pyq.pdf", free:true, desc:"B.Sc. (Hons.) Biochemistry Sem III. Unit-wise questions from 6 past papers, with repeat tracker."},
+  {title:"Bioenergetics (BCH-DSC-302): Consolidated PYQ Bank", type:"PYQ", level:"BSc", topic:"Bioenergetics", year:"2021-2026", file:"bioenergetics-pyq.pdf", free:true, desc:"B.Sc. (Hons.) Biochemistry Sem III. Unit-wise PYQs: thermodynamics, redox, oxidative phosphorylation, photophosphorylation."},
 ];
 
 /* =====================================================================
@@ -273,7 +271,7 @@ function render(){
                <a class="btn btn-ghost" href="${i.file}" download>Download</a>`}
       </div>
     </article>`;
-  }).join("") : `<div class="empty">😕 Kuch nahi mila. Koi aur keyword ya filter try karo.</div>`;
+  }).join("") : (ITEMS.length ? `<div class="empty">😕 Kuch nahi mila. Koi aur keyword ya filter try karo.</div>` : `<div class="empty">📚 Notes aur PYQs jaldi hi aa rahe hain. Wapas check karte rehna!</div>`);
 }
 
 function stats(){
