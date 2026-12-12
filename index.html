@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BiochemUniverse - Biochemistry Notes & PYQs for BSc, MSc, CUET PG</title>
+<meta name="description" content="Free biochemistry notes and previous year questions for BSc, MSc and CUET PG students.">
+<style>
+:root{
+  --bg:#f5f9f8; --card:#ffffff; --ink:#0f2a2e; --muted:#5b7276; --line:#dbe8e6;
+  --brand:#0d9488; --brand-d:#0f766e; --accent:#f59e0b; --violet:#6d28d9;
+  --shadow:0 4px 18px rgba(13,60,60,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.3px}
+.logo svg{width:30px;height:30px}
+.logo b{color:var(--brand)}
+.nav-links{display:flex;gap:18px;align-items:center;font-size:14px;font-weight:600;color:var(--muted)}
+.nav-links a:hover{color:var(--brand)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;cursor:pointer;font-weight:700;font-size:14px;border-radius:10px;padding:10px 16px;transition:.15s}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-d)}
+.btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+.btn-gold{background:var(--accent);color:#3b2600}
+@media(max-width:640px){.nav-links a.hide-m{display:none}}
+
+/* HERO */
+.hero{background:radial-gradient(1200px 400px at 80% -10%,#14b8a6 0%,transparent 60%),linear-gradient(135deg,#0b3b3f,#0f766e);color:#fff;padding:54px 0 70px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(28px,5.5vw,46px);line-height:1.15;letter-spacing:-.8px;max-width:640px}
+.hero h1 span{color:#fcd34d}
+.hero p{margin-top:14px;max-width:540px;color:#d3efec;font-size:16px}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hero-badges span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:5px 12px;border-radius:99px;font-size:13px;font-weight:600}
+.searchbox{margin-top:26px;max-width:560px;display:flex;background:#fff;border-radius:14px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.searchbox input{flex:1;border:0;outline:0;font-size:16px;padding:10px 12px;border-radius:10px;color:var(--ink);min-width:0}
+.hero-art{position:absolute;right:-30px;top:10px;width:380px;opacity:.16;pointer-events:none}
+.stats{display:flex;gap:26px;margin-top:26px;flex-wrap:wrap}
+.stats div b{display:block;font-size:24px}
+.stats div small{color:#b6e3de;font-size:13px}
+
+/* FILTERS */
+.filters{margin-top:-30px;position:relative;z-index:5}
+.fbox{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px}
+.frow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.frow:last-child{margin-bottom:0}
+.frow label{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);min-width:60px}
+.chip{border:1px solid var(--line);background:#fff;padding:6px 13px;border-radius:99px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink);transition:.15s}
+.chip:hover{border-color:var(--brand)}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* GRID */
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:30px 0 14px}
+.section-head h2{font-size:22px;letter-spacing:-.3px}
+.section-head small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;transition:.18s;position:relative}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#a7d8d2}
+.card-top{display:flex;gap:12px;align-items:flex-start}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;flex:none}
+.ico.notes{background:#ccfbf1}
+.ico.pyq{background:#fef3c7}
+.card h3{font-size:16px;line-height:1.3}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:#eef5f4;color:var(--brand-d)}
+.tag.lvl{background:#ede9fe;color:var(--violet)}
+.tag.free{background:#dcfce7;color:#166534}
+.tag.pro{background:#fef3c7;color:#92400e}
+.desc{font-size:13.5px;color:var(--muted)}
+.card-actions{display:flex;gap:8px;margin-top:auto}
+.card-actions .btn{flex:1;padding:9px 10px}
+.empty{text-align:center;padding:50px 10px;color:var(--muted);grid-column:1/-1}
+
+/* PRICING */
+.pricing{margin:46px 0 10px;background:linear-gradient(135deg,#1e1b4b,#4c1d95);color:#fff;border-radius:20px;padding:30px;display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.pricing h2{font-size:24px}
+.pricing ul{list-style:none;margin-top:10px;color:#ddd6fe;font-size:14.5px}
+.pricing li::before{content:"✓ ";color:#fcd34d;font-weight:800}
+.price-box{text-align:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:18px 26px;border-radius:16px}
+.price-box big{font-size:44px;font-weight:800;display:block;line-height:1}
+.price-box small{display:block;margin:6px 0 12px;color:#ddd6fe}
+
+footer{margin-top:50px;border-top:1px solid var(--line);background:#fff;padding:26px 0;color:var(--muted);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(10,30,32,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.open{display:flex}
+.mbox{background:#fff;border-radius:18px;max-width:420px;width:100%;padding:24px;position:relative;max-height:92vh;overflow:auto}
+.mbox h3{font-size:20px;margin-bottom:6px}
+.mbox p{color:var(--muted);font-size:14px;margin-bottom:12px}
+.close{position:absolute;right:14px;top:12px;border:0;background:none;font-size:24px;cursor:pointer;color:var(--muted)}
+.step{display:flex;gap:10px;margin:12px 0;font-size:14px}
+.step i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center;font-size:12px}
+.mbox input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;margin:6px 0 10px;text-transform:uppercase;letter-spacing:1px}
+.mbox .btn{width:100%;margin-top:4px}
+.err{color:#b91c1c;font-size:13px;min-height:18px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0f2a2e;color:#fff;padding:11px 18px;border-radius:10px;font-size:14px;z-index:60;display:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">
+      <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" fill="#0d9488"/><path d="M13 8c0 8 14 8 14 16s-14 8-14 8M27 8c0 8-14 8-14 16s14 8 14 8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M15 14h10M15 26h10" stroke="#fcd34d" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Biochem<b>Universe</b></span>
+    </a>
+    <div class="nav-links">
+      <a href="#library" class="hide-m">Library</a>
+      <a href="#pricing" class="hide-m">Full Access</a>
+      <button class="btn btn-primary" id="navUnlock" onclick="openUnlock()">Unlock All ₹1</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <svg class="hero-art" viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width="2"><circle cx="100" cy="100" r="18"/><circle cx="40" cy="60" r="12"/><circle cx="160" cy="55" r="14"/><circle cx="55" cy="155" r="13"/><circle cx="155" cy="150" r="16"/><path d="M88 88 50 68M113 90l35-26M90 114l-27 30M113 112l30 28"/></svg>
+  <div class="wrap">
+    <h1>Biochemistry made <span>simple</span> for BSc, MSc & CUET PG</h1>
+    <p>Topic-wise handwritten-style notes and previous year questions, ek hi jagah par. Search karo, download karo, aur padhai shuru karo.</p>
+    <div class="hero-badges"><span>🧬 BSc</span><span>🔬 MSc</span><span>🎯 CUET PG</span></div>
+    <div class="searchbox">
+      <input id="q" type="search" placeholder="Search: enzymes, glycolysis, 2023 PYQ…" autocomplete="off">
+    </div>
+    <div class="stats">
+      <div><b id="sNotes">0</b><small>Notes</small></div>
+      <div><b id="sPyq">0</b><small>PYQ Papers</small></div>
+      <div><b id="sTopics">0</b><small>Topics</small></div>
+    </div>
+  </div>
+</header>
+
+<section class="filters" id="library">
+  <div class="wrap">
+    <div class="fbox">
+      <div class="frow"><label>Level</label><span id="fLevel"></span></div>
+      <div class="frow"><label>Type</label><span id="fType"></span></div>
+      <div class="frow"><label>Topic</label><span id="fTopic"></span></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="section-head"><h2>Study Material</h2><small id="count"></small></div>
+  <div class="grid" id="grid"></div>
+
+  <section class="pricing" id="pricing">
+    <div>
+      <h2>Poora access sirf ₹1 mein 🎉</h2>
+      <ul>
+        <li>Saare notes aur PYQs unlock</li>
+        <li>Naye PDFs bhi automatically milte rahenge</li>
+        <li>Ek baar payment, lifetime access</li>
+      </ul>
+    </div>
+    <div class="price-box">
+      <big>₹1</big><small>one-time, full access</small>
+      <button class="btn btn-gold" onclick="openUnlock()">Unlock Now</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="yr"></span> BiochemUniverse. Made for biochemistry students.</div>
+    <div><a href="#" id="waLink">Contact on WhatsApp</a></div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeUnlock()">
+  <div class="mbox">
+    <button class="close" onclick="closeUnlock()">×</button>
+    <h3>Unlock Full Access</h3>
+    <p>Sirf ₹1 mein saare notes aur PYQs.</p>
+    <div class="step"><i>1</i><div>₹1 pay karo UPI se.<br><a class="btn btn-primary" id="upiBtn" style="margin-top:8px">Pay ₹1 via UPI</a></div></div>
+    <div class="step"><i>2</i><div>Payment screenshot WhatsApp par bhejo aur access code lo.<br><a class="btn btn-ghost" id="waBtn" target="_blank" style="margin-top:8px">Send on WhatsApp</a></div></div>
+    <div class="step"><i>3</i><div style="width:100%">Code yahan daalo:
+      <input id="code" placeholder="ACCESS CODE">
+      <div class="err" id="err"></div>
+      <button class="btn btn-primary" onclick="tryUnlock()">Unlock</button>
+    </div></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   1) SETTINGS  (yahan apni details badlo)
+   ===================================================================== */
+const CONFIG = {
+  premiumOn: false,           // false = sab kuch FREE. Jab paid karna ho tab true kar dena
+  price: 1,
+  upiId: "yourupi@bank",      // apna UPI ID
+  whatsapp: "919999999999",   // country code ke saath, bina + ke
+  accessCodes: ["BIOCHEM1"]   // valid codes. Naye student ko code do, ya sabke liye ek hi rakho
+};
+
+/* =====================================================================
+   2) CONTENT  (naya PDF add karna ho to bas ek line copy-paste karo)
+   - file: PDF ka path, jo "pdfs" folder ke andar rakhna hai
+   - type: "Notes" ya "PYQ"
+   - level: "BSc", "MSc", "CUET PG" ya "All"
+   - free: true = sabke liye free, false = paid users ke liye
+   - year: sirf PYQ ke liye (notes mein "" chhod do)
+   ===================================================================== */
+const ITEMS = [
+  {title:"Enzymes: Complete Notes", type:"Notes", level:"BSc", topic:"Enzymes", year:"", file:"pdfs/enzymes-notes.pdf", free:true,  desc:"Classification, kinetics, inhibition, regulation."},
+  {title:"Carbohydrate Metabolism", type:"Notes", level:"MSc", topic:"Metabolism", year:"", file:"pdfs/carb-metabolism.pdf", free:true, desc:"Glycolysis, TCA cycle, gluconeogenesis, pathways."},
+  {title:"Protein Structure & Function", type:"Notes", level:"BSc", topic:"Proteins", year:"", file:"pdfs/protein-structure.pdf", free:false, desc:"Primary to quaternary structure, folding."},
+  {title:"Lipid Metabolism", type:"Notes", level:"MSc", topic:"Metabolism", year:"", file:"pdfs/lipid-metabolism.pdf", free:false, desc:"Beta oxidation, fatty acid synthesis, cholesterol."},
+  {title:"CUET PG Biochemistry PYQ 2024", type:"PYQ", level:"CUET PG", topic:"Mixed", year:"2024", file:"pdfs/cuetpg-2024.pdf", free:true, desc:"Previous year paper with answers."},
+  {title:"CUET PG Biochemistry PYQ 2023", type:"PYQ", level:"CUET PG", topic:"Mixed", year:"2023", file:"pdfs/cuetpg-2023.pdf", free:false, desc:"Previous year paper with answers."},
+  {title:"Nucleic Acids & Molecular Biology", type:"Notes", level:"MSc", topic:"Molecular Biology", year:"", file:"pdfs/nucleic-acids.pdf", free:false, desc:"DNA, RNA, replication, transcription, translation."}
+];
+
+/* =====================================================================
+   3) SITE CODE (isko chhedna zaroori nahi)
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const state = {q:"", level:"All", type:"All", topic:"All"};
+const unlocked = () => { try { return localStorage.getItem("bu_unlocked")==="1"; } catch(e){ return false; } };
+
+function chips(el, key, values){
+  el.innerHTML = ["All",...values].map(v=>`<button class="chip ${state[key]===v?'on':''}" data-k="${key}" data-v="${v}">${v}</button>`).join(" ");
+}
+function buildFilters(){
+  const uniq = k => [...new Set(ITEMS.map(i=>i[k]).filter(v=>v && v!=="All"))];
+  chips($("fLevel"),"level",["BSc","MSc","CUET PG"]);
+  chips($("fType"),"type",["Notes","PYQ"]);
+  chips($("fTopic"),"topic",uniq("topic"));
+}
+document.addEventListener("click",e=>{
+  const c = e.target.closest(".chip"); if(!c) return;
+  state[c.dataset.k] = c.dataset.v; buildFilters(); render();
+});
+$("q").addEventListener("input",e=>{ state.q = e.target.value.toLowerCase().trim(); render(); });
+
+function locked(item){ return CONFIG.premiumOn && !item.free && !unlocked(); }
+
+function render(){
+  const list = ITEMS.filter(i =>
+    (state.level==="All" || i.level===state.level || i.level==="All") &&
+    (state.type==="All" || i.type===state.type) &&
+    (state.topic==="All" || i.topic===state.topic) &&
+    (!state.q || (i.title+" "+i.topic+" "+i.year+" "+i.level+" "+i.type+" "+(i.desc||"")).toLowerCase().includes(state.q))
+  );
+  $("count").textContent = list.length + " result" + (list.length===1?"":"s");
+  $("grid").innerHTML = list.length ? list.map((i,idx)=>{
+    const L = locked(i);
+    const badge = !CONFIG.premiumOn || i.free ? `<span class="tag free">FREE</span>` : (unlocked() ? `<span class="tag free">UNLOCKED</span>` : `<span class="tag pro">🔒 ₹${CONFIG.price} Access</span>`);
+    const n = ITEMS.indexOf(i);
+    return `<article class="card">
+      <div class="card-top">
+        <div class="ico ${i.type==='PYQ'?'pyq':'notes'}">${i.type==='PYQ'?'📝':'📘'}</div>
+        <div><h3>${i.title}</h3></div>
+      </div>
+      <div class="meta">
+        <span class="tag lvl">${i.level}</span><span class="tag">${i.type}</span><span class="tag">${i.topic}</span>${i.year?`<span class="tag">${i.year}</span>`:""}${badge}
+      </div>
+      <p class="desc">${i.desc||""}</p>
+      <div class="card-actions">
+        ${L ? `<button class="btn btn-gold" onclick="openUnlock()">🔒 Unlock</button>`
+            : `<a class="btn btn-primary" href="${i.file}" target="_blank" rel="noopener">View</a>
+               <a class="btn btn-ghost" href="${i.file}" download>Download</a>`}
+      </div>
+    </article>`;
+  }).join("") : `<div class="empty">😕 Kuch nahi mila. Koi aur keyword ya filter try karo.</div>`;
+}
+
+function stats(){
+  $("sNotes").textContent = ITEMS.filter(i=>i.type==="Notes").length;
+  $("sPyq").textContent = ITEMS.filter(i=>i.type==="PYQ").length;
+  $("sTopics").textContent = new Set(ITEMS.map(i=>i.topic)).size;
+}
+
+/* Unlock flow */
+function openUnlock(){ $("modal").classList.add("open"); $("err").textContent=""; }
+function closeUnlock(){ $("modal").classList.remove("open"); }
+function tryUnlock(){
+  const v = $("code").value.trim().toUpperCase();
+  if(CONFIG.accessCodes.map(c=>c.toUpperCase()).includes(v)){
+    try{ localStorage.setItem("bu_unlocked","1"); }catch(e){}
+    closeUnlock(); render(); refreshNav(); toast("🎉 Full access unlock ho gaya!");
+  } else { $("err").textContent = "Galat code. WhatsApp par code maango."; }
+}
+function toast(t){ const el=$("toast"); el.textContent=t; el.style.display="block"; setTimeout(()=>el.style.display="none",2600); }
+function refreshNav(){
+  const on = CONFIG.premiumOn;
+  $("navUnlock").style.display = (on && !unlocked()) ? "" : "none";
+  $("pricing").style.display = (on && !unlocked()) ? "" : "none";
+}
+
+/* init */
+$("yr").textContent = new Date().getFullYear();
+$("upiBtn").href = `upi://pay?pa=${CONFIG.upiId}&pn=BiochemUniverse&am=${CONFIG.price}&cu=INR&tn=BiochemUniverse%20Access`;
+const wa = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hi, maine BiochemUniverse ke liye ₹"+CONFIG.price+" pay kar diya hai. Please access code bhejiye.")}`;
+$("waBtn").href = wa; $("waLink").href = `https://wa.me/${CONFIG.whatsapp}`;
+buildFilters(); stats(); render(); refreshNav();
+</script>
+</body>
+</html>
